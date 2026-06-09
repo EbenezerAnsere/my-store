@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        padding: 24px;
+      }
+
+      .card {
+        background: #fff;
+        border-radius: 16px;
+        padding: 48px 40px;
+        width: 100%;
+        max-width: 480px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+      }
+
+      .card h1 {
+        text-align: center;
+        font-size: 28px;
+        font-weight: 700;
+        color: #1a1a2e;
+        margin-bottom: 8px;
+      }
+
+      .card p.subtitle {
+        text-align: center;
+        color: #888;
+        font-size: 14px;
+        margin-bottom: 32px;
+      }
+
+      .row {
+        display: flex;
+        gap: 16px;
+      }
+
+      .row .form-group {
+        flex: 1;
+      }
+
+      .form-group {
+        margin-bottom: 20px;
+      }
+
+      .form-group label {
+        display: block;
+        font-size: 13px;
+        font-weight: 600;
+        color: #444;
+        margin-bottom: 8px;
+      }
+
+      .form-group input {
+        width: 100%;
+        padding: 12px 16px;
+        border: 1.5px solid #e0e0e0;
+        border-radius: 8px;
+        font-size: 15px;
+        color: #333;
+        outline: none;
+        transition: border-color 0.2s;
+      }
+
+      .form-group input:focus {
+        border-color: #667eea;
+      }
+
+      .form-group input.error {
+        border-color: #e74c3c;
+      }
+
+      .error-msg {
+        font-size: 12px;
+        color: #e74c3c;
+        margin-top: 4px;
+        display: none;
+      }
+
+      button[type="submit"] {
+        width: 100%;
+        padding: 13px;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: opacity 0.2s;
+        margin-top: 4px;
+      }
+
+      button[type="submit"]:hover {
+        opacity: 0.9;
+      }
+
+      .divider {
+        text-align: center;
+        color: #aaa;
+        font-size: 13px;
+        margin: 20px 0;
+      }
+
+      .login-link {
+        text-align: center;
+        font-size: 14px;
+        color: #666;
+      }
+
+      .login-link a {
+        color: #667eea;
+        font-weight: 600;
+        text-decoration: none;
+      }
+
+      .login-link a:hover {
+        text-decoration: underline;
+      }
+
+      .success-banner {
+        display: none;
+        background: #d4edda;
+        color: #155724;
+        border: 1px solid #c3e6cb;
+        border-radius: 8px;
+        padding: 12px 16px;
+        text-align: center;
+        font-size: 14px;
+        margin-bottom: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>Create Account</h1>
+      <p class="subtitle">Fill in your details to get started</p>
+
+      <div class="success-banner" id="successBanner"></div>
+
+      <form id="registerForm">
+        <div class="row">
+          <div class="form-group">
+            <label for="firstName">First Name</label>
+            <input
+              type="text"
+              id="firstName"
+              name="firstName"
+              placeholder="John"
+              required
+            />
+            <span class="error-msg" id="firstNameErr">Required</span>
+          </div>
+          <div class="form-group">
+            <label for="lastName">Last Name</label>
+            <input
+              type="text"
+              id="lastName"
+              name="lastName"
+              placeholder="Doe"
+              required
+            />
+            <span class="error-msg" id="lastNameErr">Required</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="john.doe@example.com"
+            required
+          />
+          <span class="error-msg" id="emailErr">Enter a valid email</span>
+        </div>
+
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input
+            type="text"
+            id="username"
+            name="username"
+            placeholder="johndoe123"
+            required
+          />
+          <span class="error-msg" id="usernameErr">Required</span>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Min. 6 characters"
+            required
+          />
+          <span class="error-msg" id="passwordErr">Min. 6 characters</span>
+        </div>
+
+        <div class="form-group">
+          <label for="confirmPassword">Confirm Password</label>
+          <input
+            type="password"
+            id="confirmPassword"
+            name="confirmPassword"
+            placeholder="Repeat your password"
+            required
+          />
+          <span class="error-msg" id="confirmPasswordErr">Passwords do not match</span>
+        </div>
+
+        <button type="submit">Create Account</button>
+      </form>
+
+      <div class="divider">or</div>
+
+      <div class="login-link">
+        Already have an account? <a href="index.html">Sign In</a>
+      </div>
+    </div>
+
+    <script>
+      document.getElementById("registerForm").addEventListener("submit", async function (e) {
+        e.preventDefault();
+
+        const firstName = document.getElementById("firstName").value.trim();
+        const lastName = document.getElementById("lastName").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const username = document.getElementById("username").value.trim();
+        const password = document.getElementById("password").value;
+        const confirmPassword = document.getElementById("confirmPassword").value;
+
+        let valid = true;
+
+        const showErr = (id, inputId) => {
+          document.getElementById(id).style.display = "block";
+          document.getElementById(inputId).classList.add("error");
+          valid = false;
+        };
+        const clearErr = (id, inputId) => {
+          document.getElementById(id).style.display = "none";
+          document.getElementById(inputId).classList.remove("error");
+        };
+
+        firstName ? clearErr("firstNameErr", "firstName") : showErr("firstNameErr", "firstName");
+        lastName ? clearErr("lastNameErr", "lastName") : showErr("lastNameErr", "lastName");
+        email ? clearErr("emailErr", "email") : showErr("emailErr", "email");
+        username ? clearErr("usernameErr", "username") : showErr("usernameErr", "username");
+
+        if (password.length < 6) {
+          showErr("passwordErr", "password");
+        } else {
+          clearErr("passwordErr", "password");
+        }
+
+        if (password !== confirmPassword) {
+          showErr("confirmPasswordErr", "confirmPassword");
+        } else {
+          clearErr("confirmPasswordErr", "confirmPassword");
+        }
+
+        if (!valid) return;
+
+        try {
+          const res = await fetch("http://localhost:3000/register", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ firstName, lastName, email, username, password }),
+          });
+          const data = await res.json();
+
+          if (res.ok) {
+            const banner = document.getElementById("successBanner");
+            banner.textContent = data.message;
+            banner.style.display = "block";
+            document.getElementById("registerForm").reset();
+            setTimeout(() => {
+              window.location.href = "index.html";
+            }, 2000);
+          } else {
+            alert(data.message);
+          }
+        } catch (err) {
+          alert("Could not connect to server. Make sure the backend is running.");
+        }
+      });
+    </script>
+  </body>
+</html>

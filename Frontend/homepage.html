@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Home — MyStore</title>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: #f0f2f5;
+        min-height: 100vh;
+      }
+
+      /* ── Navbar ── */
+      nav {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding: 0 40px;
+        height: 64px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+
+      nav .brand { font-size: 22px; font-weight: 700; color: #fff; letter-spacing: 1px; }
+
+      nav .nav-right { display: flex; align-items: center; gap: 16px; }
+
+      nav .nav-right span { color: rgba(255,255,255,0.85); font-size: 14px; }
+
+      nav .avatar {
+        width: 38px; height: 38px; border-radius: 50%;
+        background: rgba(255,255,255,0.25);
+        display: flex; align-items: center; justify-content: center;
+        font-weight: 700; color: #fff; font-size: 16px;
+      }
+
+      /* ── Cart Icon ── */
+      .cart-btn {
+        position: relative;
+        background: rgba(255,255,255,0.15);
+        border: 1px solid rgba(255,255,255,0.3);
+        border-radius: 8px;
+        width: 42px; height: 38px;
+        display: flex; align-items: center; justify-content: center;
+        cursor: pointer;
+        font-size: 20px;
+        transition: background 0.2s;
+        text-decoration: none;
+      }
+      .cart-btn:hover { background: rgba(255,255,255,0.28); }
+
+      .cart-badge {
+        position: absolute;
+        top: -6px; right: -6px;
+        background: #ff4757;
+        color: #fff;
+        border-radius: 50%;
+        width: 18px; height: 18px;
+        font-size: 11px; font-weight: 700;
+        display: flex; align-items: center; justify-content: center;
+        display: none;
+        animation: pop 0.2s ease;
+      }
+      @keyframes pop {
+        0%   { transform: scale(0.5); }
+        70%  { transform: scale(1.3); }
+        100% { transform: scale(1); }
+      }
+
+      nav .logout-btn {
+        background: rgba(255,255,255,0.15);
+        color: #fff;
+        border: 1px solid rgba(255,255,255,0.3);
+        padding: 7px 16px;
+        border-radius: 8px;
+        font-size: 13px;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+      nav .logout-btn:hover { background: rgba(255,255,255,0.25); }
+
+      /* ── Toast Notification ── */
+      .toast {
+        position: fixed;
+        bottom: 32px; right: 32px;
+        background: #1a1a2e;
+        color: #fff;
+        padding: 14px 22px;
+        border-radius: 10px;
+        font-size: 14px;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+        opacity: 0;
+        transform: translateY(16px);
+        transition: opacity 0.3s, transform 0.3s;
+        pointer-events: none;
+        z-index: 999;
+      }
+      .toast.show { opacity: 1; transform: translateY(0); }
+
+      /* ── Main ── */
+      main { max-width: 1200px; margin: 0 auto; padding: 40px 24px; }
+
+      .welcome-banner {
+        background: #fff;
+        border-radius: 16px;
+        padding: 32px 40px;
+        margin-bottom: 36px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+        display: flex; align-items: center; justify-content: space-between;
+      }
+      .welcome-banner h1 { font-size: 24px; font-weight: 700; color: #1a1a2e; margin-bottom: 4px; }
+      .welcome-banner p { color: #888; font-size: 14px; }
+      .welcome-banner .status-badge {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: #fff; padding: 8px 20px;
+        border-radius: 50px; font-size: 13px; font-weight: 600;
+      }
+
+      /* ── Section title ── */
+      .section-header {
+        display: flex; align-items: center; justify-content: space-between;
+        margin-bottom: 24px;
+      }
+      .section-header h2 { font-size: 20px; font-weight: 700; color: #1a1a2e; }
+      .section-header span { font-size: 13px; color: #888; }
+
+      /* ── Product Grid ── */
+      .products {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 24px;
+        margin-bottom: 48px;
+      }
+
+      .product-card {
+        background: #fff;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+        transition: transform 0.2s, box-shadow 0.2s;
+        display: flex; flex-direction: column;
+      }
+      .product-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 32px rgba(0,0,0,0.13);
+      }
+
+      .product-img {
+        height: 160px;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 56px;
+      }
+
+      .product-body { padding: 18px 20px 20px; flex: 1; display: flex; flex-direction: column; }
+
+      .product-body h3 { font-size: 15px; font-weight: 700; color: #1a1a2e; margin-bottom: 6px; }
+      .product-body p  { font-size: 13px; color: #999; margin-bottom: 14px; flex: 1; }
+
+      .product-footer {
+        display: flex; align-items: center; justify-content: space-between;
+        margin-top: auto;
+      }
+
+      .price { font-size: 18px; font-weight: 700; color: #667eea; }
+
+      .add-btn {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        padding: 8px 16px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: opacity 0.2s, transform 0.1s;
+      }
+      .add-btn:hover  { opacity: 0.88; }
+      .add-btn:active { transform: scale(0.95); }
+    </style>
+  </head>
+  <body>
+
+    <nav>
+      <div class="brand">MyStore</div>
+      <div class="nav-right">
+        <span id="navGreeting"></span>
+        <div class="avatar" id="navAvatar"></div>
+
+        <a class="cart-btn" href="cart.html" title="View cart">
+          🛒
+          <span class="cart-badge" id="cartBadge">0</span>
+        </a>
+
+        <button class="logout-btn" onclick="logout()">Log Out</button>
+      </div>
+    </nav>
+
+    <div class="toast" id="toast"></div>
+
+    <main>
+      <div class="welcome-banner">
+        <div>
+          <h1 id="welcomeMsg">Welcome!</h1>
+          <p>Browse our latest products and add them to your cart.</p>
+        </div>
+        <div class="status-badge">Shop Now</div>
+      </div>
+
+      <div class="section-header">
+        <h2>Featured Products</h2>
+        <span id="productCount"></span>
+      </div>
+
+      <div class="products" id="productGrid"></div>
+    </main>
+
+    <script>
+      const PRODUCTS = [
+        { id: 1, name: "Wireless Headphones", desc: "Premium sound, 30hr battery", price: 79.99,  emoji: "🎧", bg: "#f0ebff" },
+        { id: 2, name: "Mechanical Keyboard", desc: "RGB backlit, tactile switches", price: 129.99, emoji: "⌨️", bg: "#e8f0fe" },
+        { id: 3, name: "Smart Watch",         desc: "Fitness + notifications",       price: 199.99, emoji: "⌚", bg: "#e6f9f0" },
+        { id: 4, name: "Bluetooth Speaker",   desc: "360° sound, waterproof",        price: 59.99,  emoji: "🔊", bg: "#fff4e6" },
+        { id: 5, name: "Laptop Stand",        desc: "Ergonomic aluminium design",    price: 39.99,  emoji: "💻", bg: "#fde8f0" },
+        { id: 6, name: "USB-C Hub",           desc: "7-in-1 ports, 4K HDMI",        price: 49.99,  emoji: "🔌", bg: "#e8fdf5" },
+        { id: 7, name: "Webcam HD 1080p",     desc: "Auto-focus, built-in mic",      price: 89.99,  emoji: "📷", bg: "#fff8e1" },
+        { id: 8, name: "Desk LED Lamp",       desc: "Adjustable brightness & color", price: 34.99,  emoji: "💡", bg: "#f3e5f5" },
+      ];
+
+      // ── Auth guard ──
+      const user = JSON.parse(localStorage.getItem("user"));
+      if (!user) { window.location.href = "index.html"; }
+      else {
+        const first = user.firstName || user.username || "User";
+        document.getElementById("welcomeMsg").textContent = `Welcome back, ${first}!`;
+        document.getElementById("navGreeting").textContent = first;
+        document.getElementById("navAvatar").textContent = first.charAt(0).toUpperCase();
+      }
+
+      // ── Cart helpers ──
+      function getCart() { return JSON.parse(localStorage.getItem("cart") || "[]"); }
+      function saveCart(c) { localStorage.setItem("cart", JSON.stringify(c)); }
+
+      function updateBadge() {
+        const total = getCart().reduce((s, i) => s + i.qty, 0);
+        const badge = document.getElementById("cartBadge");
+        badge.textContent = total;
+        badge.style.display = total > 0 ? "flex" : "none";
+      }
+
+      function addToCart(product) {
+        const cart = getCart();
+        const existing = cart.find(i => i.id === product.id);
+        if (existing) { existing.qty += 1; }
+        else { cart.push({ ...product, qty: 1 }); }
+        saveCart(cart);
+        updateBadge();
+        showToast(`"${product.name}" added to cart 🛒`);
+      }
+
+      function showToast(msg) {
+        const t = document.getElementById("toast");
+        t.textContent = msg;
+        t.classList.add("show");
+        setTimeout(() => t.classList.remove("show"), 2500);
+      }
+
+      // ── Render products ──
+      function renderProducts() {
+        const grid = document.getElementById("productGrid");
+        document.getElementById("productCount").textContent = `${PRODUCTS.length} items`;
+
+        PRODUCTS.forEach(p => {
+          const card = document.createElement("div");
+          card.className = "product-card";
+          card.innerHTML = `
+            <div class="product-img" style="background:${p.bg}">${p.emoji}</div>
+            <div class="product-body">
+              <h3>${p.name}</h3>
+              <p>${p.desc}</p>
+              <div class="product-footer">
+                <span class="price">$${p.price.toFixed(2)}</span>
+                <button class="add-btn">+ Add</button>
+              </div>
+            </div>`;
+          card.querySelector(".add-btn").addEventListener("click", () => addToCart(p));
+          grid.appendChild(card);
+        });
+      }
+
+      renderProducts();
+      updateBadge();
+
+      function logout() {
+        localStorage.removeItem("user");
+        localStorage.removeItem("cart");
+        window.location.href = "index.html";
+      }
+    </script>
+
+    <footer style="text-align:center;padding:24px;font-size:13px;color:#aaa;border-top:1px solid #e8eaed;margin-top:40px;background:#fff;">
+      &copy; 2026 Ebenezer. All rights reserved.
+    </footer>
+  </body>
+</html>
